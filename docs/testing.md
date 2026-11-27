@@ -14,12 +14,14 @@ Prepared 27 November 2026.
 ## 1. Status at a glance
 
 | Area | Status |
-|------|--------|
-| Browser testing by the student | The student reports testing the app in their own browser. The individual tests and outcomes were not shared with the AI. **Fill in section 2.** |
-| Automated logic checks (AI sandbox) | Passed: 39 checks across checkout, order status, notes, inquiries and validators (section 3) |
-| Production build (`npm run build`) | **NOT VERIFIED.** It could not be run in the AI's environment (section 4) |
-| Deployment | **NOT DONE** (see `docs/deployment.md`) |
-| Screenshots | **NOT CAPTURED yet** (see `screenshots/README.md`) |
+|---|---|
+| Browser testing by the student | Some storefront and cart operations confirmed (see section 2). |
+| Automated logic checks (AI sandbox) | Passed: 39 checks (section 3). |
+| Production build (`npm run build`) | **Passed locally** (section 4). |
+| Local preview (`npm run preview`) | **Run successfully** (section 4). |
+| Deployment | **Successfully deployed on Vercel** (section 5). |
+| Live website | https://nexus-commerce-kwsu.vercel.app |
+| Screenshots | Existing project screenshots are included in the `screenshots/` folder. |
 
 ## 2. Manual browser tests (student to complete)
 
@@ -100,25 +102,7 @@ They are listed so you know what was checked, not as a replacement for section 2
 
 ## 4. Production build
 
-**Not verified.** The AI's environment has no internet access, so the packages
-could not be installed. Actual commands and results:
-
-```
-$ npm install
-npm error code ENOTFOUND
-npm error network request to https://registry.npmjs.org/@vitejs%2fplugin-react failed,
-reason: getaddrinfo ENOTFOUND registry.npmjs.org
-
-$ npm run build
-> vite build
-sh: 1: vite: not found          (exit code 127)
-```
-
-Both failures are because the packages are not installed in that environment,
-not because of a problem found in the code. The project has still never been
-built by Vite anywhere.
-
-**You must run this on your computer:**
+The student successfully ran the following commands on their Windows computer:
 
 ```bash
 npm install
@@ -126,31 +110,35 @@ npm run build
 npm run preview
 ```
 
-Record the result honestly:
+| Command | Result | Notes |
+|---|---|---|
+| `npm install` | Completed | Dependencies installed successfully. |
+| `npm run build` | Passed | Vite production build completed successfully. |
+| `npm run preview` | Successful | Local production preview opened. |
 
-| Date | Node version (`node -v`) | `npm run build` result | Notes or error message |
-|------|--------------------------|------------------------|------------------------|
-| | | | |
+This confirms that the project can be built and previewed locally using Vite. These results are separate from the AI sandbox checks in section 3.
 
-If the build fails, copy the full error message and fix it before submitting.
+## 5. Deployment
 
-## 5. Not tested yet
+The project was successfully deployed using **Vercel**, connected to the GitHub repository.
 
-- `npm run build` and `npm run preview` (section 4)
-- Deployment and the React Router fallback on a live host
-- Any test in browsers other than the one you used (Chrome, Edge, Firefox, Safari), and on a real phone
-- Screen reader behaviour (the accessibility work was never tried with a screen reader)
-- Very small screens (under 360 px) and landscape phones
-- Behaviour when `localStorage` is full or blocked, in a real browser
-- Large amounts of data (the app was only exercised with the demo data)
-- No automated tests are included in the repository
+| Item | Details |
+|---|---|
+| Hosting platform | Vercel |
+| GitHub repository | https://github.com/ahmadyaseen08/nexus-commerce |
+| Production URL | https://nexus-commerce-kwsu.vercel.app |
+| Deployment status | Ready |
+| Production branch | `main` |
+| React Router fallback | Configured through `vercel.json` |
 
+The student confirmed that the live homepage, Shop page and Product Detail page opened successfully. The Product Detail page also continued to work after refreshing. Cart operations, including adding items, changing quantities and removing items, were also confirmed.
+
+The live deployment was verified for these basic operations. This does not mean every test in section 2, every browser or every device has been tested.
 ## 6. Known findings and corrections
 
 - **Low colour contrast (not fixed).** White text on the blue `#3b82f6` measures
   3.68:1; AA needs 4.5:1. It affects primary buttons, the active admin menu item
-  and the badges on the cart and the inquiries menu. Using the darker blue
-  `#2563eb` (5.17:1) would fix it. It was left as is because it was outside the
+  and the badges on the cart and the inquiries menu. Using the darker blue #2563eb (5.17:1) would fix it.. It was left as is because it was outside the
   requested scope.
 - **Correction to an earlier AI message.** In the Phase 5 summary the AI said the
   dashboard revenue on fresh data would be $732.40. The correct value, from
