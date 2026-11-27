@@ -95,22 +95,37 @@ computed values as a reference is how that mistake was found.
 
 ## Example 3: Telling the AI what the environment can and cannot check
 
-**Context.** The AI worked in a sandbox with no browser, and later with no
-internet. Each phase prompt asked for "verify" steps, and each answer said what
-had and had not been run (for example "not tested in a browser").
+**Context.** During development, the AI worked in a sandbox without browser access and later without internet access. Each phase prompt asked for verification steps, and each answer had to distinguish between checks the AI could perform and checks that required the student's computer or accounts.
 
-**How it was implemented.** Where the sandbox could verify something it did:
-a bundle check with esbuild, logic tests against a simulated `localStorage`,
-a contrast calculation. Where it could not, the answer said so and left the
-step to the student:
+**How it was implemented.**
 
-- `npm install` failed with `ENOTFOUND registry.npmjs.org`, and `npm run build`
-  failed with `vite: not found`. The result was recorded as "not verified"
-  (`docs/testing.md` section 4), not as a pass.
-- Images could not be downloaded or photographed, so original SVG illustrations
-  were drawn instead and checked by rendering them to PNG and looking at them.
-- Screenshots and browser test results are left for the student.
+| Verification area | What was done |
+|---|---|
+| Bundle and source checks | esbuild bundle, undefined-variable scan and import checks |
+| Logic testing | Tests against simulated `localStorage` |
+| Accessibility | Colour contrast calculations |
+| Dependency installation | AI sandbox attempt failed because internet access was unavailable |
+| Production build | Could not run in the AI sandbox because Vite was not installed |
+| Images | Original SVG illustrations were created and checked |
+| Browser testing | Left for the student to perform |
+| Deployment | Completed later by the student using Vercel |
 
-**How it was verified.** The "not verified" items are listed in
-`docs/testing.md` section 5, and the checklist at the end of the final answer
-separates completed work from work only the student can do.
+**Student verification.** The student later completed the following steps on their own computer:
+
+| Task | Result |
+|---|---|
+| `npm install` | Completed successfully |
+| `npm run build` | Passed |
+| `npm run preview` | Ran successfully |
+| GitHub publishing | Completed |
+| Vercel deployment | Successfully deployed |
+| Live website checks | Homepage, Shop, Product Detail and basic cart operations confirmed |
+
+**Project links:**
+
+- GitHub: https://github.com/ahmadyaseen08/nexus-commerce
+- Live website: https://nexus-commerce-kwsu.vercel.app
+
+**How it was verified.** The final results were recorded in `docs/testing.md` and `docs/deployment.md`. These documents separate automated sandbox checks, local build verification, confirmed browser tests and remaining unverified tests.
+
+**Key lesson.** An AI should not claim that a task passed simply because it generated the code. Verification results should identify the environment, the actual test performed and who performed it.
