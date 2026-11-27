@@ -1,38 +1,45 @@
-# Deployment guide
+# Deployment Guide
 
-## Status: NOT DEPLOYED
+## Status: DEPLOYED SUCCESSFULLY
 
-The project is prepared for deployment but has not been deployed. The AI could
-not do it because its environment has no internet access and no access to your
-accounts. Actual attempt, recorded as it happened:
+The Nexus Commerce project has been successfully deployed on **Vercel** and is connected to its GitHub repository.
 
-```
-$ npm install
-npm error code ENOTFOUND
-npm error network request to https://registry.npmjs.org/@vitejs%2fplugin-react failed,
-reason: getaddrinfo ENOTFOUND registry.npmjs.org
+- **Live Website:** https://nexus-commerce-kwsu.vercel.app
+- **GitHub Repository:** https://github.com/ahmadyaseen08/nexus-commerce
+- **Hosting Platform:** Vercel
+- **Deployment Status:** Ready
+- **Production Branch:** `main`
 
-$ npm run build
-> vite build
-sh: 1: vite: not found          (exit code 127)
-```
+## 1. Deployment Configuration
 
-No deployment was attempted, because the build could not run. **You need to do
-the steps below yourself.**
-
-## What is already prepared
+The following files were prepared to support deployment:
 
 | File | Purpose |
 |------|---------|
-| `vercel.json` | Sends every URL to `index.html`, so `/shop` or `/admin` still works when refreshed or opened directly (Vercel) |
-| `public/_redirects` | The same fallback for Netlify. Vite copies it into `dist/` during the build |
-| `netlify.toml` | Tells Netlify to run `npm run build` and publish the `dist` folder |
+| `vercel.json` | Sends application routes to `index.html`, supporting React Router on Vercel |
+| `public/_redirects` | Provides the same fallback configuration for Netlify |
+| `netlify.toml` | Defines the Netlify build command and publish directory |
 | `.gitignore` | Keeps `node_modules`, `dist` and `.env` files out of Git |
 
-Without a fallback, a React Router site shows "404 Not Found" if you refresh on
-any page other than the home page. These files prevent that. Use only one host.
+The project uses Vite. Its production build command is `npm run build`, and the generated output directory is `dist`.
 
-## Step 0: check the build on your computer first
+## 2. Vercel Deployment
+
+The project was deployed using the following process:
+
+1. The project source code was uploaded to GitHub.
+2. The GitHub repository was imported into Vercel.
+3. Vercel detected the Vite project.
+4. The build command was configured as `npm run build`.
+5. The output directory was set to `dist`.
+6. The project was deployed successfully.
+7. Vercel generated the production URL.
+
+**Production URL:** https://nexus-commerce-kwsu.vercel.app
+
+## 3. Build and Preview Verification
+
+The following commands were successfully executed on the student's computer:
 
 ```bash
 npm install
@@ -40,72 +47,54 @@ npm run build
 npm run preview
 ```
 
-`npm run build` must finish without errors. Open the address printed by
-`npm run preview` and click through the site once. Do not deploy before this
-works. Record the result in `docs/testing.md` section 4.
+The dependencies were installed, the Vite production build completed successfully, and the local production preview ran successfully.
 
-## Option A: Vercel (recommended)
+## 4. Deployment Verification
 
-1. Publish the project to GitHub first (`docs/github-publishing.md`).
-2. Go to <https://vercel.com> and sign up with your GitHub account.
-3. Click **Add New... > Project** and import the `nexus-commerce` repository.
-4. Vercel should detect **Vite** automatically. Check these settings:
-   - Build command: `npm run build`
-   - Output directory: `dist`
-5. Do not add environment variables (none are needed).
-6. Click **Deploy** and wait for the build.
-7. Open the link Vercel gives you (like `https://nexus-commerce-xxxx.vercel.app`).
+The following live website checks were confirmed:
 
-## Option B: Netlify
+| Test | Result |
+|------|--------|
+| Open the live homepage | Passed |
+| Open the Shop page | Passed |
+| Open a Product Detail page | Passed |
+| Refresh a Product Detail page | Passed |
+| Add products to cart | Passed |
+| Increase and decrease cart quantities | Passed |
+| Remove products from cart | Passed |
 
-1. Publish the project to GitHub first.
-2. Go to <https://www.netlify.com> and sign up with GitHub.
-3. Click **Add new site > Import an existing project**, choose GitHub and select
-   the repository.
-4. Build settings should be filled in from `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-5. Click **Deploy** and open the site link when it finishes.
+The live homepage, Shop page, Product Detail page and basic cart operations were verified.
 
-**Netlify without GitHub (drag and drop).** Run `npm run build` on your
-computer, then drag the `dist` folder onto the "Deploy manually" area at
-<https://app.netlify.com/drop>. The `_redirects` file is inside `dist`
-automatically.
+Other detailed browser tests are documented separately in `docs/testing.md`.
 
-## After deploying: check the live site
+## 5. Important Project Limitations
 
-Open the live link and check each item:
+- The application does not use a shared backend database. Each visitor's browser stores its own data using `localStorage`.
+- Orders placed by one visitor will not appear in another visitor's admin dashboard.
+- Each visitor receives their own demo data.
+- The admin login credentials are for demonstration purposes only and do not provide secure server-side authentication.
+- The application is hosted at the root of the Vercel domain.
 
-- [ ] Home page loads with the hero image and all product images
-- [ ] Go to `/shop`, then press the browser refresh button. The page must still load (no 404)
-- [ ] Open `/admin` directly. You should reach the login page. Log in with `admin` / `nexus123`
-- [ ] Add a product to the cart, check out, and see the order on the admin dashboard
-- [ ] Look at the site on your phone
+## 6. Deployment Configuration for Future Updates
 
-Write the result in the table:
+The GitHub repository is connected to Vercel.
 
-| Date | Host (Vercel or Netlify) | Live URL | Result | Problems found |
-|------|--------------------------|----------|--------|----------------|
-| | | | | |
+When changes are committed and pushed to the production branch (`main`), Vercel can automatically create a new deployment.
 
-Then paste the live URL into the top of `README.md`.
+For future updates:
 
-## Important to know about the deployed site
+1. Make the required changes to the project.
+2. Commit and push the changes to GitHub.
+3. Check the deployment status in the Vercel dashboard.
+4. Open the live website to verify the update.
 
-- There is **no shared database**. Each visitor's browser keeps its own copy of
-  the data in `localStorage`. An order placed by one person will not appear on
-  your dashboard on your computer. Anyone who opens the live link sees fresh demo
-  data and can use the whole shop and admin area on their own.
-- The demo admin password is public by design. It protects nothing real.
-- The site must be hosted at the root of a domain (for example
-  `name.vercel.app`). GitHub Pages in a sub-folder would need extra changes.
+## 7. Troubleshooting
 
-## Troubleshooting
+| Problem | What to check |
+|---------|---------------|
+| 404 after refreshing a page | Check that `vercel.json` is present and deployed |
+| Build fails on Vercel | Review the deployment build logs |
+| Images are missing | Check that image files exist in `public/images/` and paths are correct |
+| Old demo data appears | Use Reset demo data in the admin dashboard |
+| Changes are not visible | Check whether the latest GitHub commit has been deployed |
 
-| Problem | What to try |
-|---------|-------------|
-| 404 after refreshing a page | Check that `vercel.json` or `public/_redirects` is in the repository and was deployed |
-| Build fails on the host but works locally | Read the build log. File names are case sensitive on the host (`Navbar.jsx` is not `navbar.jsx`). The code was checked for this, but your local copy may differ |
-| "Node version" error | Use Node 18 or newer. On Netlify set the variable `NODE_VERSION` to `20`; on Vercel choose Node 20 in the project settings |
-| Images missing | Check that `public/images/` was committed and the paths start with `/images/` |
-| Old data shown after an update | Click "Reset demo data" in the admin dashboard, or clear the site's data in the browser |
