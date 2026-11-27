@@ -1,0 +1,26 @@
+.admin-layout__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(15, 23, 42, 0.5);
+}
+.admin-layout__content { min-height: 100vh; }
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: var(--navbar-height);
+  padding-inline: var(--space-4);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  font-weight: 600;
+}
+.admin-topbar__menu { font-size: var(--text-xl); padding: var(--space-1) var(--space-2); }
+.admin-main { padding: var(--space-4); }
+
+@media (min-width: 900px) {
+  .admin-layout__backdrop { display: none; }
+  .admin-layout__content { margin-left: var(--sidebar-width); }
+  .admin-topbar__menu { display: none; }
+  .admin-main { padding: var(--space-5) var(--space-6); }
+}

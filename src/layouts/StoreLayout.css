@@ -1,0 +1,2 @@
+.store-layout { min-height: 100vh; display: flex; flex-direction: column; }
+.store-layout__main { flex: 1; }

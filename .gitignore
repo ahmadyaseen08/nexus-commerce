@@ -1,0 +1,28 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+
+# Environment files: never commit real secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+.idea
+.vscode
+
+# Local deployment folders created by the Vercel / Netlify tools
+.vercel
+.netlify
+
+# Misc
+*.local
+coverage

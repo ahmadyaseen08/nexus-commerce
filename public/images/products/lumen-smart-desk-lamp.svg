@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Lumen Smart Desk Lamp">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4dc"/><stop offset="1" stop-color="#fadfa6"/></linearGradient><filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="pmetal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d5dde8"/><stop offset="1" stop-color="#7c8ba1"/></linearGradient><linearGradient id="parm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e2e8f0"/><stop offset="1" stop-color="#64748b"/></linearGradient><linearGradient id="pshade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#d97706"/></linearGradient><linearGradient id="pbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b0" stop-opacity=".8"/><stop offset="1" stop-color="#fff3b0" stop-opacity="0"/></linearGradient></defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<circle cx="300" cy="270" r="235" fill="#fff" opacity=".42"/>
+<ellipse cx="300" cy="498" rx="125" ry="13" fill="#0f172a" opacity=".24" filter="url(#blur)"/>
+<g transform="translate(345 196) rotate(18)"><path d="M-62 54 L-200 336 L200 336 L62 54Z" fill="url(#pbeam)"/></g>
+<rect x="214" y="468" width="172" height="26" rx="13" fill="url(#pmetal)"/>
+<path d="M300 470 L262 322" stroke="url(#parm)" stroke-width="16" stroke-linecap="round"/>
+<path d="M262 322 L340 194" stroke="url(#parm)" stroke-width="14" stroke-linecap="round"/>
+<circle cx="262" cy="322" r="17" fill="#475569"/><circle cx="262" cy="322" r="7" fill="#cbd5e1"/>
+<circle cx="300" cy="470" r="13" fill="#475569"/>
+<g transform="translate(345 196) rotate(18)">
+<path d="M-54 0 C-54 -38 54 -38 54 0 L74 54 L-74 54Z" fill="url(#pshade)"/>
+<path d="M-30 -22 C-18 -34 12 -34 24 -24" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".4"/>
+<ellipse cx="0" cy="54" rx="74" ry="9" fill="#fff7d1"/></g>
+<circle cx="340" cy="194" r="14" fill="#475569"/><circle cx="340" cy="194" r="6" fill="#cbd5e1"/>
+</svg>

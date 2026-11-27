@@ -1,0 +1,9 @@
+.login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--color-primary);
+}
+.login__card { width: 100%; max-width: 380px; display: grid; gap: var(--space-4); }
+.login__form { display: grid; gap: var(--space-4); }

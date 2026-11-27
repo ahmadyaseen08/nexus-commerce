@@ -1,0 +1,10 @@
+.table-wrap { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.data-table th,
+.data-table td { padding: var(--space-3); text-align: left; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.data-table th { color: var(--color-text-muted); font-weight: 600; white-space: nowrap; }
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table .is-right { text-align: right; }
+.data-table tr.is-expanded td { border-bottom: none; background: var(--color-bg); }
+.data-table__expanded td { background: var(--color-bg); padding: var(--space-4); }
+.table-empty { padding: var(--space-5); text-align: center; color: var(--color-text-muted); }

@@ -1,0 +1,13 @@
+.detail { padding-block: var(--space-5) var(--space-7); display: grid; gap: var(--space-5); }
+.detail__back { color: var(--color-text-muted); font-size: var(--text-sm); }
+.detail__layout { display: grid; gap: var(--space-6); }
+.detail__image { width: 100%; border-radius: var(--radius-lg); border: 1px solid var(--color-border); aspect-ratio: 1; object-fit: cover; }
+.detail__info { display: grid; gap: var(--space-4); align-content: start; }
+.detail__category { color: var(--color-text-muted); font-size: var(--text-sm); }
+.detail__price { font-size: var(--text-2xl); font-weight: 700; }
+.detail__buy { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.detail__note { color: var(--color-text-muted); font-size: var(--text-sm); }
+
+@media (min-width: 800px) {
+  .detail__layout { grid-template-columns: 1fr 1fr; align-items: start; }
+}
